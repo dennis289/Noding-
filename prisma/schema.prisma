@@ -1,0 +1,60 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Get a free hosted Postgres database in seconds: `npx create-db`
+
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Client{
+  id        Int  @id @default(autoincrement())
+  name      String  @unique
+  is_active Boolean @default(true)
+  createdAt DateTime  @default(now())
+
+
+  // relations
+  users     User[]
+  students  Student[]
+
+}
+
+model User {
+  id        Int @id @default(autoincrement())
+  name      String
+  email     String @unique
+  password  String
+  role      String 
+  createdAt DateTime @default(now())
+  students  Student[]   //tracks which user created the different students
+  is_active Boolean @default(true)
+
+  //client foreign key 
+  clientId   Int
+  client    Client @relation(fields:[clientId], references: [id], onDelete:Cascade)
+
+}
+
+model Student {
+  id        Int @id @default(autoincrement())
+  name      String 
+  surname   String?
+  reg_no    String  @unique
+  course    String?
+  phone     String 
+  is_active Boolean @default(true)
+  createdAt DateTime @default(now())
+
+  //Client hard isolation 
+  clientId   Int
+  client    Client @relation(fields:[clientId], references: [id], onDelete:Cascade)
+
+  userId    Int
+  user      User  @relation(fields: [userId], references: [id], onDelete:Restrict)
+}
