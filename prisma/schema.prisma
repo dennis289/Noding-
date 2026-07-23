@@ -17,7 +17,7 @@ model Client{
   name      String  @unique
   is_active Boolean @default(true)
   createdAt DateTime  @default(now())
-
+  organisationCode  String  @unique
 
   // relations
   users     User[]

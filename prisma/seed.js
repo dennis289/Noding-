@@ -1,10 +1,12 @@
-import { prisma } from "../db.js";
+import { prisma } from "../src/lib/prisma.js";
 import bycrypt from "bcryptjs";
+import OrgCodeGen from "../src/utils/generateOrgCode.js";
 
 async function main(){
     const systemClient = await prisma.client.create({
         data: {
-            name: "System Administration"
+            name: "System Administration",
+            organisationCode: OrgCodeGen()
         }
     });
     const hashedPassword = await bycrypt.hash("supersecret@123", 10);
